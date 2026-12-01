@@ -1,0 +1,52 @@
+﻿@reference '../tailwind.css';
+.welcome-modal { @apply fixed border-0 text-left; inset: 0; margin: auto; width: min(840px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); padding: 0; border-radius: 20px; background: #fffcf6; color: #174c43; box-shadow: 0 32px 100px #061d1a55; overflow: auto; }
+.welcome-modal::backdrop { background: rgb(8 27 23 / 58%); backdrop-filter: blur(5px); }
+.welcome-layout { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 520px; }
+.welcome-story { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 30px; overflow: hidden; background: #214a35 url('/earrings.jpg') center 48% / cover; }
+.welcome-story::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #102f2960, transparent 35%, #102f29bb); }
+.welcome-brand { color: white; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; letter-spacing: -.8px; line-height: 1; }
+.welcome-brand > span { display: block; font-family: 'Montserrat', sans-serif; font-size: 8px; letter-spacing: 2px; margin-top: 12px; }
+.welcome-story-line { display: block; width: 32px; height: 1px; background: #e7cc8b; margin-bottom: 20px; }
+:root .welcome-modal .welcome-story-copy p { color: #fffaf0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1.12; letter-spacing: -.5px; margin: 0 0 14px; }
+:root .welcome-modal .welcome-story-copy p em { color: #f4dfab; font-weight: 400; }
+.welcome-story-copy > small { color: #fff5e1; font-size: 10px; line-height: 1.6; }
+.welcome-content { padding: 48px 34px 28px; align-self: center; }
+.welcome-eyebrow { display: block; color: #92713e; font-size: 9px; font-weight: 600; letter-spacing: 2px; margin-bottom: 14px; }
+.welcome-modal h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 43px; font-weight: 500; line-height: 1.02; letter-spacing: -1px; color: #174c43; margin: 0 0 18px; }
+.welcome-modal h2 em { font-weight: 400; }
+.welcome-content > p { margin: 0; color: #746e63; font-size: 12px; line-height: 1.8; }
+.welcome-close { position: absolute; right: 14px; top: 14px; z-index: 2; border: 1px solid #e9e1d3; border-radius: 50%; background: #fffcf6; color: #726b60; display: grid; place-items: center; width: 30px; height: 30px; cursor: pointer; font-size: 17px; transition: background .15s; }
+.welcome-close:hover { background: #f0e7d7; }
+.welcome-choices { display: grid; gap: 12px; margin-top: 25px; }
+.welcome-choice { display: flex; align-items: center; gap: 12px; width: 100%; border: 1px solid #e2d7c3; border-radius: 12px; padding: 17px 14px; background: #fffdf9; text-align: left; color: #174c43; font-family: inherit; cursor: pointer; transition: background .18s, border-color .18s, box-shadow .18s, transform .18s; }
+.welcome-choice--customer { background: #f1f5ed; border-color: #cbd7c8; }
+.welcome-choice:hover { background: #edf2e9; border-color: #8ca48a; box-shadow: 0 4px 14px #174c430b; transform: translateY(-2px); }
+.welcome-choice:focus-visible,.welcome-close:focus-visible,.welcome-skip:focus-visible { outline: 2px solid #174c43; outline-offset: 3px; }
+.welcome-choice-icon { display: grid; place-items: center; width: 38px; height: 42px; flex-shrink: 0; border-radius: 9px; color: #9d793d; background: #f4ebd9; font-size: 21px; }
+.welcome-choice--customer .welcome-choice-icon { background: #e3ebdd; color: #174c43; }
+.welcome-choice-copy { flex: 1; min-width: 0; }
+.welcome-choice strong { display: block; font-size: 13px; font-weight: 600; }
+.welcome-choice small { display: block; font-size: 10px; color: #787569; line-height: 1.6; margin-top: 4px; }
+.welcome-choice-arrow { width: 16px; height: 16px; flex-shrink: 0; color: #92713e; }
+.welcome-skip { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px auto 0; padding: 6px; border: 0; background: transparent; font-family: inherit; font-size: 10px; color: #797568; cursor: pointer; }
+.welcome-skip:hover { color: #174c43; text-decoration: underline; }
+@media (max-width: 650px) {
+ .welcome-modal { width: min(430px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); border-radius: 16px; }
+ .welcome-layout { grid-template-columns: 1fr; min-height: 0; }
+ .welcome-story { min-height: 138px; padding: 22px 24px; background-position: center 48%; }
+ .welcome-story::before { background: linear-gradient(90deg, #102f2980, #102f2910); }
+ .welcome-brand { font-size: 30px; }
+ .welcome-brand > span { font-size: 7px; letter-spacing: 1.5px; margin-top: 9px; }
+ .welcome-story-copy { margin-top: 18px; }
+ :root .welcome-modal .welcome-story-copy p { font-size: 21px; margin: 0; }
+ .welcome-story-copy p br { display: none; }
+ .welcome-story-copy > small,.welcome-story-line { display: none; }
+ .welcome-content { padding: 25px 24px 20px; }
+ .welcome-modal h2 { font-size: 36px; margin-bottom: 12px; }
+ .welcome-modal h2 br { display: none; }
+ .welcome-eyebrow { font-size: 8px; margin-bottom: 12px; }
+ .welcome-choices { margin-top: 20px; gap: 10px; }
+ .welcome-choice { padding: 14px 12px; gap: 10px; }
+ .welcome-skip { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .welcome-choice { transition: none; } .welcome-choice:hover { transform: none; } }
