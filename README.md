@@ -8,22 +8,19 @@ Run `npm install` and `npm run dev`. Use `npm run build` and `npm run lint` for 
 
 ## Website translation
 
-The announcement bar's English, Bengali, and Hindi selector uses Google Cloud
-Translation through `POST /api/translate`. Enable Cloud Translation API in your
-Google Cloud project and configure billing. Copy `.env.translation.example` to
-`.env.translation` and set `GOOGLE_TRANSLATE_API_KEY`, then run
-`npm run translate:server` in a separate terminal. Requires Node.js 22+.
-Keep this key on the server; never add
-it to a `VITE_` variable. Restrict it to the Cloud Translation API and configure
-usage quotas in Google Cloud.
+The announcement bar uses the Google Website Translator widget, like the
+reference site savemedha.com. It offers English, Bengali, Hindi, Urdu, Nepali,
+Odia, and Assamese without a
+Google Cloud API key, billing setup, or local translation server. The widget loads
+from `translate.google.com`; internet access and permission to load its scripts
+are required. Google's language control is preserved; the page-level translation
+toolbar and branding beneath the header dropdown are hidden. If the script fails to load,
+the selector displays a retry action.
 
-The translation service runs on port 4000 during development; Vite proxies the
-endpoint there. In production, route `/api/translate` to this service on the same
-origin as the frontend. The selector remembers the chosen language and translates
-new page content after navigation. English restores the original text. User-entered
-input values are not translated. If Google or the backend is unavailable, a retry
-message appears. The old Google Website Translator widget is not used. Run
-`npm run test:translation` to verify the service with mocked Google responses.
+Google manages translation and its language cookie. Internal links open a fresh
+document while translation is active to avoid reconciling Google-modified text
+on route changes. Translation availability and quality depend on Google's widget.
+User-entered form values are not sent through a custom translation API.
 
 ## Pages
 

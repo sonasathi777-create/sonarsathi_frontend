@@ -1,141 +1,91 @@
-export type Language = 'en' | 'bn' | 'hi'
-const storageKey = 'sonasathi-language'
-function savedLanguage(): Language {
-  try {
-    const saved = localStorage.getItem(storageKey)
-    return saved === 'bn' || saved === 'hi' ? saved : 'en'
-  } catch { return 'en' }
+﻿export type Language = 'en' | 'bn' | 'hi'
+
+type TranslateWindow = Window & {
+  sonasathiTranslateReady?: () => void
+  google?: { translate?: { TranslateElement: new (
+    options: { pageLanguage: string; includedLanguages: string; autoDisplay: boolean },
+    element: string,
+  ) => unknown } }
 }
-let state = { language: savedLanguage(), loading: false, error: '' }
-const listeners = new Set<() => void>()
-export const translationSnapshot = () => state
-export function subscribeTranslation(listener: () => void) {
-  listeners.add(listener)
-  return () => { listeners.delete(listener) }
-}
-function update(next: Partial<typeof state>) {
-  state = { ...state, ...next }
-  listeners.forEach(listener => listener())
-}
-let refresh = () => {}
-export function selectLanguage(language: Language) {
-  try { localStorage.setItem(storageKey, language) } catch { /* Session selection still works. */ }
-  update({ language, error: '' })
-  refresh()
+const widgetWindow = window as TranslateWindow
+let scriptReady: Promise<void> | undefined
+let initialized = false
+let host: HTMLDivElement | undefined
+
+function loadWidget() {
+  if (widgetWindow.google?.translate?.TranslateElement) return Promise.resolve()
+  if (scriptReady) return scriptReady
+  scriptReady = new Promise<void>((resolve, reject) => {
+    const timeout = window.setTimeout(() => fail(), 20000)
+    function fail() {
+      clearTimeout(timeout)
+      document.getElementById('sonasathi-translate-script')?.remove()
+      scriptReady = undefined
+      reject(new Error('Website translation could not load. Check your connection and allow Google Translate, then retry.'))
+    }
+    widgetWindow.sonasathiTranslateReady = () => { clearTimeout(timeout); resolve() }
+    const script = document.createElement('script')
+    script.id = 'sonasathi-translate-script'
+    script.src = 'https://translate.google.com/translate_a/element.js?cb=sonasathiTranslateReady'
+    script.async = true
+    script.onerror = fail
+    document.body.appendChild(script)
+  })
+  return scriptReady
 }
 
-// Change text nodes in place: Google-style wrapper elements would interfere with
-// React's ownership of the DOM when a filter, route, or modal changes.
-export function startTranslation() {
-  const root = document.getElementById('root')!
-  const excluded = 'script,style,textarea,input,code,pre,[contenteditable], [translate="no"],.notranslate'
-  const originals = new WeakMap<Node, Map<string, { source: string; rendered: string }>>()
-  const cache = new Map<string, string>()
-  let timer: ReturnType<typeof setTimeout>
-  let running = false
-  let pending = false
+// Keep the third-party DOM outside React's ownership, including across header remounts.
+export function mountTranslation(container: HTMLElement, onError: (message: string) => void) {
   let stopped = false
-  let revision = 0
-  let controller: AbortController | undefined
-  type Entry = { node: Text | Element; attribute: string; source: string; rendered: string; write: (value: string) => void }
+  if (!host) {
+    host = document.createElement('div')
+    host.id = 'sonasathi-google-translate'
+    host.className = 'notranslate'
+    host.setAttribute('translate', 'no')
+  }
+  host.hidden = false
+  container.appendChild(host)
+  // Google's empty option represents the original page language. Label it
+  // explicitly without changing its value or triggering a translation request.
+  function labelSourceLanguage() {
+    const select = host?.querySelector<HTMLSelectElement>('select.goog-te-combo')
+    if (!select) return
+    select.setAttribute('aria-label', 'Website language')
+    const source = select.querySelector<HTMLOptionElement>('option[value=""]')
+    if (source && source.textContent !== 'English') source.textContent = 'English'
+  }
+  const observer = new MutationObserver(labelSourceLanguage)
+  observer.observe(host, { childList: true, subtree: true })
+  labelSourceLanguage()
+  void loadWidget().then(() => {
+    if (stopped || initialized) return
+    const TranslateElement = widgetWindow.google?.translate?.TranslateElement
+    if (!TranslateElement) throw new Error('Website translation is unavailable. Please retry.')
+    new TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,bn,hi,ur,ne,or,as', autoDisplay: false }, host!.id)
+    initialized = true
+  }).catch(error => { if (!stopped) onError(error instanceof Error ? error.message : 'Website translation is unavailable.') })
 
-  function entries() {
-    const result: Entry[] = []
-    function add(node: Text | Element, attribute = '') {
-      const current = node instanceof Text ? node.data : node.getAttribute(attribute) ?? ''
-      let records = originals.get(node)
-      if (!current.trim() || current.length > 5000 || (!records?.has(attribute) && !/[a-zA-Z]/.test(current))) return
-      if (!records) { records = new Map(); originals.set(node, records) }
-      let record = records.get(attribute)
-      if (!record || record.rendered !== current) {
-        record = { source: current, rendered: current }
-        records.set(attribute, record)
-      }
-      const saved = record
-      result.push({ node, attribute, ...saved, write(value) {
-        if (node instanceof Text) node.data = value
-        else node.setAttribute(attribute, value)
-        saved.rendered = value
-      } })
-    }
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
-    while (walker.nextNode()) {
-      const node = walker.currentNode as Text
-      if (!node.parentElement?.closest(excluded)) add(node)
-    }
-    root.querySelectorAll('[placeholder],[title],[alt],[aria-label]').forEach(node => {
-      if (node.closest('[translate="no"],.notranslate')) return
-      for (const attribute of ['placeholder', 'title', 'alt', 'aria-label']) if (node.hasAttribute(attribute)) add(node, attribute)
-    })
-    return result
+  // A fresh document on translated route changes avoids React reconciling text
+  // nodes that the Google widget has replaced with its own elements.
+  function navigate(event: MouseEvent) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (!document.documentElement.classList.contains('translated-ltr') && !document.documentElement.classList.contains('translated-rtl')) return
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]')
+    if (!link || link.target || link.hasAttribute('download')) return
+    const url = new URL(link.href)
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return
+    event.preventDefault()
+    event.stopPropagation()
+    location.assign(url.href)
   }
-  const options: MutationObserverInit = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title', 'alt', 'aria-label'] }
-  const observer = new MutationObserver(() => { if (!state.error) schedule() })
-  function write(items: Entry[], language: Language) {
-    observer.disconnect()
-    for (const item of items) {
-      const current = item.node instanceof Text ? item.node.data : item.node.getAttribute(item.attribute)
-      if (!item.node.isConnected || current !== item.rendered) continue
-      item.write(language === 'en' ? item.source : cache.get(`${language}:${item.source}`) ?? item.source)
-    }
-    observer.observe(root, options)
-  }
-  async function run() {
-    if (running) { pending = true; return }
-    const language = state.language
-    const version = revision
-    const items = entries()
-    if (language === 'en') { write(items, 'en'); document.documentElement.lang = 'en'; update({ loading: false }); return }
-    running = true
-    controller = new AbortController()
-    update({ loading: true, error: '' })
-    try {
-      const missing = [...new Set(items.map(item => item.source))].filter(text => !cache.has(`${language}:${text}`))
-      while (missing.length) {
-        const batch: string[] = []
-        let size = 0
-        while (missing.length && batch.length < 128 && size + missing[0].length <= 20000) {
-          const text = missing.shift()!
-          batch.push(text); size += text.length
-        }
-        const response = await fetch('/api/translate', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ target: language, texts: batch }), signal: controller.signal,
-        })
-        const body = await response.json()
-        if (!response.ok || !body.success) throw new Error(body.error?.message ?? 'Translation is unavailable. Please try again.')
-        const translated: unknown = body.data?.translations
-        if (!Array.isArray(translated) || translated.length !== batch.length || translated.some(text => typeof text !== 'string')) throw new Error('Invalid translation response.')
-        batch.forEach((text, index) => cache.set(`${language}:${text}`, translated[index]))
-      }
-      if (stopped || version !== revision) return
-      write(items, language)
-      document.documentElement.lang = language
-    } catch (error) {
-      if (!stopped && version === revision) update({ error: error instanceof Error ? error.message : 'Translation is unavailable. Please try again.' })
-    } finally {
-      running = false
-      if (!stopped) {
-        update({ loading: false })
-        if (pending) { pending = false; schedule() }
-      }
-    }
-  }
-  function schedule() { clearTimeout(timer); timer = setTimeout(() => { void run() }, 180) }
-  refresh = () => {
-    revision++
-    controller?.abort()
-    write(entries(), 'en')
-    document.documentElement.lang = 'en'
-    schedule()
-  }
-  observer.observe(root, options)
-  schedule()
+  document.addEventListener('click', navigate, true)
   return () => {
     stopped = true
-    controller?.abort()
-    clearTimeout(timer)
     observer.disconnect()
-    refresh = () => {}
+    document.removeEventListener('click', navigate, true)
+    if (host && container.contains(host)) {
+      host.hidden = true
+      document.body.appendChild(host)
+    }
   }
 }

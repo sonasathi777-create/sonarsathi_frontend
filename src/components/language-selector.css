@@ -2,6 +2,17 @@
 
 .language-selector { @apply relative flex items-center gap-2 shrink-0; }
 .language-selector > svg { @apply size-4 shrink-0 text-accent; }
+.language-selector .goog-te-gadget { color: transparent; font-family: inherit; font-size: 0; line-height: 0; }
+.language-selector .goog-te-combo { max-width: 160px; padding: 6px 8px; border: 1px solid #b7a46d; border-radius: 6px; background: #174c43; color: #fff8e8; font-family: inherit; font-size: 12px; }
+.language-selector .goog-te-gadget > span,
+.language-selector .goog-te-gadget > a { display: none; }
+
+/* Hide the page-level Google toolbar while keeping the language control. */
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+html body { top: 0 !important; }
 .language-status,.language-attribution { @apply text-[9px]; }
 .language-error { @apply absolute right-0 top-full mt-2 w-64 p-3 rounded-lg bg-ivory text-brand text-xs text-left z-50 shadow-lg; }
 .language-error button { @apply underline text-brand; }
