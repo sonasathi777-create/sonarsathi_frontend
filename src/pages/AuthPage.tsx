@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { FiArrowLeft, FiArrowUpRight, FiEye, FiEyeOff } from 'react-icons/fi'
 import { Brand } from '../components/Header'
+import { api, type ApiUser } from '../lib/api'
 import HeadingShine from '../components/ui/HeadingShine'
 import './auth.css'
 
@@ -10,8 +11,9 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const register = mode === 'register'
   const [showPassword, setShowPassword] = useState(false)
   const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
@@ -21,9 +23,15 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
       confirmation.reportValidity()
       return
     }
-    setMessage(register ? 'Registration is not connected yet. No account has been created and your details have not been saved.' : 'Login is not connected yet. You have not been signed in.')
-    form.reset()
-    setShowPassword(false)
+    setBusy(true)
+    setMessage('')
+    try {
+      const { data: user } = await api<ApiUser>(register ? '/auth/register' : '/auth/login', { method: 'POST', body: JSON.stringify({ email: data.get('email'), password: data.get('password'), ...(register ? { name: data.get('name') } : {}) }) })
+      setMessage(`Signed in as ${user.name}. ${register ? 'Your account has been created.' : 'Welcome back.'}`)
+      form.reset()
+      setShowPassword(false)
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Unable to sign in') }
+    finally { setBusy(false) }
   }
 
   return <div className="auth-page">
@@ -45,11 +53,11 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           <label htmlFor="auth-email">Email address<input id="auth-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} /></label>
           <label htmlFor="auth-password">Password<span className="auth-password"><input id="auth-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete={register ? 'new-password' : 'current-password'} placeholder={register ? 'At least 8 characters' : 'Enter your password'} minLength={register ? 8 : undefined} required /><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <FiEyeOff /> : <FiEye />}</button></span></label>
           {register && <label htmlFor="auth-confirm">Confirm password<input id="auth-confirm" name="confirmPassword" type={showPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="Re-enter your password" required /></label>}
-          <button className="auth-submit" type="submit">{register ? 'Create account' : 'Login'}<FiArrowUpRight aria-hidden="true" /></button>
+          <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'Please wait…' : register ? 'Create account' : 'Login'}<FiArrowUpRight aria-hidden="true" /></button>
           <div className="auth-status" role="status">{message}</div>
         </form>
         <div className="auth-switch">{register ? 'Already have an account?' : 'New to SonaSathi?'} <Link to={register ? '/login' : '/register'}>{register ? 'Login' : 'Create an account'}</Link></div>
-        <p className="auth-preview">Preview only. Login and registration are not connected yet.</p>
+        <p className="auth-preview"><Link to="/live">Explore the live collection and manage your visits</Link></p>
       </div>
     </section>
   </div>

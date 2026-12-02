@@ -2,6 +2,12 @@
 
 React, TypeScript, Vite, React Router, Context API, and React Icons.
 
+## Express/MongoDB connection
+
+Login and registration call the Express API. `/live` displays MongoDB products and lets signed-in customers request visits and see their status. Run the API on port 4000; Vite forwards `/api/v1` there. See [backend setup](../backend/README.md). Production hosting must also proxy `/api/v1` to Express; Vite's development proxy is not included in the build.
+
+The original `/jewellery`, store pages, product details, wishlist/cart and booking modal remain sample browser flows. Use `/live` for database-backed products and visits. Live products use MongoDB string IDs, separate from the numeric sample catalogue.
+
 ## Run
 
 Run `npm install` and `npm run dev`. Use `npm run build` and `npm run lint` for validation.
