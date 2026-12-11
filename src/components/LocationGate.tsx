@@ -12,17 +12,11 @@ export default function LocationGate() {
   const [selectedCity, setSelectedCity] = useState('')
 
   useEffect(() => {
+    if (savedState && savedCity) return
     if (status !== 'ready' || !coordinates) return
     const nearest = nearestIndianCity(coordinates)
     if (nearest) setLocation(nearest.state, nearest.city.name)
-  }, [coordinates, status, setLocation])
-
-  useEffect(() => {
-    if (savedState && savedCity) {
-      setSelectedState(savedState)
-      setSelectedCity(savedCity)
-    }
-  }, [savedState, savedCity])
+  }, [coordinates, status, setLocation, savedState, savedCity])
 
   useEffect(() => {
     if (savedState && savedCity) return
