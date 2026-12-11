@@ -3,6 +3,7 @@ import { distanceKm } from './stores'
 
 export interface ShopFilters {
   query: string
+  state?: string
   city: string
   area: string
   categories: string[]
@@ -14,6 +15,7 @@ export function filterShops(stores: Store[], filters: ShopFilters, coordinates: 
   const query = filters.query.trim().toLowerCase().replace(/midnapore|medinipure/g, 'medinipur').replace(/burdwan/g, 'bardhaman')
   const results = stores.map(store => ({ store, distance: coordinates ? distanceKm(coordinates, store) : undefined })).filter(({ store, distance }) =>
     `${store.name} ${store.city} ${store.area} ${store.address}`.toLowerCase().includes(query)
+    && (!filters.state || filters.state === 'all' || store.state === filters.state)
     && (filters.city === 'all' || store.city === filters.city)
     && (filters.area === 'all' || store.area === filters.area)
     && (!filters.categories.length || filters.categories.some(category => store.categories.includes(category)))

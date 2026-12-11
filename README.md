@@ -61,3 +61,6 @@ All five names are fictional. Addresses were supplied by the user. Photos, desig
 ## Deployment
 
 Deploy `dist` over HTTPS. Configure the host to serve `index.html` for frontend routes (including `/explore-shops` and `/shop/*`) and serve actual asset files normally. `public/_redirects` supplies this fallback for Netlify-compatible hosts; other hosts need the equivalent history fallback. This allows shared store links and refreshes to work. No backend is needed for these demo pages.
+
+
+The national demo catalogue includes all 28 states and 8 union territories, with representative cities (not every Indian city) and two fictional jewellers per included city. Existing West Bengal listings are retained. State/UT and city selectors filter recommendations, products and shops together, persist as `sonasathi-location`, and migrate the previous city preference. Changing state resets city to All cities. All India removes the state restriction. Every demo store has products in every jewellery category. National pins are approximate city locations; these are not verified businesses or live API records.

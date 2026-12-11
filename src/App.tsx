@@ -32,7 +32,7 @@ import './products.css'
 function RouteEffects() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    const titles: Record<string, string> = { '/live': 'Live collection | SonaSathi', '/offers': 'Offers | SonaSathi', '/become-a-seller': 'Become a seller | SonaSathi', '/account': 'Login | SonaSathi', '/login': 'Login | SonaSathi', '/register': 'Register | SonaSathi', '/cart': 'Your cart | SonaSathi', '/': 'SonaSathi | A connection you can trust', '/explore-shops': 'Explore West Bengal Jewellers | SonaSathi' }
+    const titles: Record<string, string> = { '/live': 'Live collection | SonaSathi', '/offers': 'Offers | SonaSathi', '/become-a-seller': 'Become a seller | SonaSathi', '/account': 'Login | SonaSathi', '/login': 'Login | SonaSathi', '/register': 'Register | SonaSathi', '/cart': 'Your cart | SonaSathi', '/': 'SonaSathi | A connection you can trust', '/explore-shops': 'Explore Indian Jewellers | SonaSathi' }
     const store = pathname.startsWith('/shop/') ? stores.find(item => `/shop/${item.slug}` === pathname) : undefined
     const product = products.find(item => `/product/${item.id}` === pathname)
     const category = jewelleryCategories.find(item => `/jewellery/${item.slug}` === pathname)

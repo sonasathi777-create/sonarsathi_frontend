@@ -1,3 +1,5 @@
+import { indiaLocations } from './india-locations'
+
 // Fictional store identities. New regional addresses and pins represent approximate neighbourhood locations.
 type StoreProfile = {
   slug: string
@@ -14,7 +16,7 @@ type StoreProfile = {
   city: string
 }
 
-export const storeProfiles: StoreProfile[] = [
+const westBengalProfiles: StoreProfile[] = [
   {
     "slug": "bowbazar-gold-house",
     "phone": "+91 00000 00001",
@@ -183,4 +185,172 @@ export const storeProfiles: StoreProfile[] = [
     "specialty": "Modern occasion jewellery",
     "description": "Explore elegant occasion pieces and contemporary jewellery inspiration with our Park Street demo collection in central Kolkata."
   }
+,
+{
+  "slug": "kadamtala-gold-house",
+  "name": "Kadamtala Gold House",
+  "city": "Howrah",
+  "area": "Kadamtala",
+  "address": "Kadamtala area, Howrah, West Bengal",
+  "lat": 22.5958,
+  "lng": 88.2636,
+  "initials": "KG",
+  "specialty": "Traditional gold",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional Kadamtala collection in Howrah."
+},
+{
+  "slug": "shibpur-jewel-studio",
+  "name": "Shibpur Jewel Studio",
+  "city": "Howrah",
+  "area": "Shibpur",
+  "address": "Shibpur area, Howrah, West Bengal",
+  "lat": 22.6078,
+  "lng": 88.27159999999999,
+  "initials": "SJ",
+  "specialty": "Everyday elegance",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional Shibpur collection in Howrah."
+},
+{
+  "slug": "benachity-heritage-jewels",
+  "name": "Benachity Heritage Jewels",
+  "city": "Durgapur",
+  "area": "Benachity",
+  "address": "Benachity area, Durgapur, West Bengal",
+  "lat": 23.5204,
+  "lng": 87.3119,
+  "initials": "BH",
+  "specialty": "Traditional gold",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional Benachity collection in Durgapur."
+},
+{
+  "slug": "city-centre-gold-studio",
+  "name": "City Centre Gold Studio",
+  "city": "Durgapur",
+  "area": "City Centre",
+  "address": "City Centre area, Durgapur, West Bengal",
+  "lat": 23.5324,
+  "lng": 87.31989999999999,
+  "initials": "CC",
+  "specialty": "Everyday elegance",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional City Centre collection in Durgapur."
+},
+{
+  "slug": "asansol-gold-gallery",
+  "name": "Asansol Gold Gallery",
+  "city": "Asansol",
+  "area": "G.T. Road",
+  "address": "G.T. Road area, Asansol, West Bengal",
+  "lat": 23.6739,
+  "lng": 86.9524,
+  "initials": "AG",
+  "specialty": "Traditional gold",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional G.T. Road collection in Asansol."
+},
+{
+  "slug": "burnpur-jewel-house",
+  "name": "Burnpur Jewel House",
+  "city": "Asansol",
+  "area": "Burnpur",
+  "address": "Burnpur area, Asansol, West Bengal",
+  "lat": 23.6859,
+  "lng": 86.96039999999999,
+  "initials": "BJ",
+  "specialty": "Everyday elegance",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional Burnpur collection in Asansol."
+},
+{
+  "slug": "hill-cart-gold-house",
+  "name": "Hill Cart Gold House",
+  "city": "Siliguri",
+  "area": "Hill Cart Road",
+  "address": "Hill Cart Road area, Siliguri, West Bengal",
+  "lat": 26.7271,
+  "lng": 88.3953,
+  "initials": "HC",
+  "specialty": "Traditional gold",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional Hill Cart Road collection in Siliguri."
+},
+{
+  "slug": "sevoke-jewel-studio",
+  "name": "Sevoke Jewel Studio",
+  "city": "Siliguri",
+  "area": "Sevoke Road",
+  "address": "Sevoke Road area, Siliguri, West Bengal",
+  "lat": 26.7391,
+  "lng": 88.4033,
+  "initials": "SJ",
+  "specialty": "Everyday elegance",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional Sevoke Road collection in Siliguri."
+},
+{
+  "slug": "kharagpur-heritage-jewels",
+  "name": "Kharagpur Heritage Jewels",
+  "city": "Kharagpur",
+  "area": "Golbazar",
+  "address": "Golbazar area, Kharagpur, West Bengal",
+  "lat": 22.346,
+  "lng": 87.232,
+  "initials": "KH",
+  "specialty": "Traditional gold",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional Golbazar collection in Kharagpur."
+},
+{
+  "slug": "inda-gold-studio",
+  "name": "Inda Gold Studio",
+  "city": "Kharagpur",
+  "area": "Inda",
+  "address": "Inda area, Kharagpur, West Bengal",
+  "lat": 22.358,
+  "lng": 87.24,
+  "initials": "IG",
+  "specialty": "Everyday elegance",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional Inda collection in Kharagpur."
+},
+{
+  "slug": "malda-gold-gallery",
+  "name": "Malda Gold Gallery",
+  "city": "Malda",
+  "area": "English Bazar",
+  "address": "English Bazar area, Malda, West Bengal",
+  "lat": 25.0108,
+  "lng": 88.1411,
+  "initials": "MG",
+  "specialty": "Traditional gold",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional English Bazar collection in Malda."
+},
+{
+  "slug": "mokdumpur-jewel-house",
+  "name": "Mokdumpur Jewel House",
+  "city": "Malda",
+  "area": "Mokdumpur",
+  "address": "Mokdumpur area, Malda, West Bengal",
+  "lat": 25.0228,
+  "lng": 88.14909999999999,
+  "initials": "MJ",
+  "specialty": "Everyday elegance",
+  "description": "Explore sample gold jewellery, everyday favourites, and celebration designs in our fictional Mokdumpur collection in Malda."
+}
 ]
+
+const nationalProfiles = indiaLocations.flatMap(region => region.cities.flatMap(city =>
+  ['Heritage Gold House', 'Everyday Jewel Studio'].map((label, index) => ({
+    slug: `${region.state}-${city.name}-${index + 1}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    name: `${city.name} ${label}`,
+    state: region.state,
+    city: city.name,
+    area: index === 0 ? 'Central market (demo)' : 'Market district (demo)',
+    address: `${city.name}, ${region.state}, India (approximate demo location)`,
+    lat: city.lat + index * .005,
+    lng: city.lng + index * .005,
+    initials: index === 0 ? 'HG' : 'EJ',
+    specialty: index === 0 ? 'Traditional gold' : 'Everyday jewellery',
+    description: `A fictional ${city.name} jeweller with sample gold collections for everyday moments, gifting, and celebrations.`,
+  }))
+))
+export const storeProfiles: (StoreProfile & { state: string })[] = [...westBengalProfiles.map(store => ({ ...store, state: 'West Bengal' })), ...nationalProfiles]
+export const popularStates = [...new Set(storeProfiles.map(store => store.state))].sort()
+export const popularCities = [...new Set(storeProfiles.map(store => store.city))].sort()
+export const citiesInState = (state: string) => [...new Set(storeProfiles.filter(store => state === 'all' || store.state === state).map(store => store.city))].sort()
+export function matchesLocation(item: { state?: string; city?: string }, state: string, city: string) {
+  return (state === 'all' || item.state === state) && (city === 'all' || item.city === city)
+}
