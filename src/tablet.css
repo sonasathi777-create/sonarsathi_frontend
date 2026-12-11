@@ -1,0 +1,70 @@
+@reference './tailwind.css';
+
+/* Keep tablet portrait and landscape layouts between the phone and desktop views. */
+@media (min-width: 651px) and (max-width: 1250px) {
+  :root .header {
+    @apply grid h-auto gap-x-6 gap-y-3 py-4;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  :root .header .brand--logo { @apply w-[190px]; }
+  :root .header .header-actions { @apply contents; }
+  :root .header .location { @apply col-start-2 row-start-1 m-0; }
+  :root .header .wishlist-button { @apply col-start-2 row-start-2 justify-self-end size-11; }
+  :root .header .header-shortcuts {
+    @apply col-start-1 col-end-2 row-start-2 flex flex-wrap justify-start w-auto m-0 p-0 gap-x-6 gap-y-1 border-0;
+    order: initial;
+  }
+  :root .header .header-shortcut { @apply flex-row text-xs gap-2; }
+  :root .header .navigation,
+  :root .header .navigation.open {
+    @apply static col-span-full row-start-3 flex flex-row flex-wrap justify-center w-full m-0 px-0 pt-3 pb-0 gap-x-8 gap-y-2 text-xs shadow-none;
+    border-top: 1px solid #ffffff26;
+    order: initial;
+  }
+  :root .header .navigation a { @apply inline-flex items-center min-h-11; }
+  :root .header .mobile-menu { @apply hidden; }
+  :root .search-strip .search-inner > span { @apply hidden; }
+  :root .search-inner .header-search { @apply max-w-none; }
+  :root .section { @apply py-14; }
+  :root .hero { @apply grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 py-12; }
+  :root .hero h1 { font-size: clamp(40px, 4.8vw, 58px); }
+  :root .hero-copy > p { @apply text-sm leading-7; }
+  :root .hero-buttons { @apply flex-wrap gap-4; }
+  :root .hero-complete-caption { @apply flex-wrap gap-3 p-5; }
+  :root .hero-complete-caption > a { @apply min-h-11; }
+  :root .product-grid,
+  :root .listing-product-grid { @apply grid-cols-2; }
+  :root .category-tabs { @apply gap-2; }
+  :root .home-category-links > a { @apply inline-flex items-center min-h-11 px-4 text-xs; }
+  :root .download-app-inner { @apply grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8; }
+  :root .download-app-copy h2 { font-size: clamp(36px, 4vw, 48px); }
+  :root .download-app-orbit { width: min(100%, 390px); height: auto; aspect-ratio: 1; }
+  :root .listing-toolbar { @apply flex-wrap gap-4; }
+}
+
+/* Portrait tablets need the full content width instead of narrow sidebars. */
+@media (min-width: 651px) and (max-width: 1000px) {
+  :root .listing-layout { @apply grid-cols-1; }
+  :root .mobile-filter-toggle {
+    @apply inline-flex items-center gap-2 min-h-11 px-4 text-xs bg-ivory;
+    border: 1px solid var(--border);
+  }
+  :root .product-filters { @apply hidden; }
+  :root .product-filters.filters-open { @apply block p-6; }
+  :root .listing-product-grid { @apply grid-cols-2; }
+  :root .store-layout { @apply grid-cols-1 gap-8; }
+  :root .visit-card { grid-row: 1; }
+  :root .store-layout .detail-product-grid { @apply grid-cols-2; }
+  :root .jewellery-detail-layout { @apply grid-cols-1 gap-8; }
+  :root .jewellery-gallery { @apply w-full max-w-[640px] mx-auto; }
+  :root .jewellery-detail-sections { @apply grid-cols-1 gap-6; }
+}
+
+@media (min-width: 651px) and (max-width: 800px) {
+  :root .hero { @apply grid-cols-1; }
+  :root .hero-copy { @apply max-w-[560px]; }
+  :root .hero-buttons { @apply flex-row items-center; }
+  :root .hero-visual-complete { @apply w-full max-w-[560px] mx-auto; }
+  :root .download-app-inner { @apply grid-cols-1; }
+  :root .download-app-copy { @apply max-w-[560px]; }
+}

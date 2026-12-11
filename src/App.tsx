@@ -17,6 +17,7 @@ import BookingModal from './components/BookingModal'
 import WelcomeModal from './components/WelcomeModal'
 import { Journey, Jewellers, Faq, Footer } from './components/Sections'
 import { AppProvider } from './context/ShopContext'
+import { useShop } from './context/useShop'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import LocationProvider from './context/LocationProvider'
@@ -26,6 +27,7 @@ import { stores } from './data/stores'
 import { jewelleryCategories } from './data/categories'
 import ProductListing from './pages/ProductListing'
 import CategoryNavigation from './components/CategoryNavigation'
+import LocationGate from './components/LocationGate'
 import './App.css'
 import './shops.css'
 import './products.css'
@@ -45,6 +47,6 @@ function RouteEffects() {
 function StoreRoute() { const { pathname } = useLocation(); return <StoreDetail key={pathname} /> }
 function ProductRoute() { const { pathname } = useLocation(); return <ProductDetail key={pathname} /> }
 function ListingRoute() { const { pathname } = useLocation(); return <ProductListing key={pathname} /> }
-function SiteRoutes() { const { pathname } = useLocation(); const authPage = ['/login', '/register', '/account'].includes(pathname); return <><RouteEffects /><WelcomeModal />{!authPage && <><Header /><CategoryNavigation /></>}<main className={authPage ? 'auth-main' : undefined}><Routes><Route path="/live" element={<LiveCatalogue />} /><Route path="/offers" element={<Offers />} /><Route path="/become-a-seller" element={<BecomeSeller />} /><Route path="/account" element={<Navigate to="/login" replace />} /><Route path="/login" element={<Login />} /><Route path="/register" element={<Register />} /><Route path="/cart" element={<Cart />} /><Route path="/" element={<><Hero /><Collections /><Journey /><FeaturedCarousel /><Jewellers /><DownloadApp /><Faq /></>} /><Route path="/jewellery" element={<ListingRoute />} /><Route path="/jewellery/:categorySlug" element={<ListingRoute />} /><Route path="/product/:productId" element={<ProductRoute />} /><Route path="/explore-shops" element={<ExploreShops />} /><Route path="/shop/:slug" element={<StoreRoute />} /><Route path="*" element={<section className="container section empty-state"><h1><HeadingShine>Page not found.</HeadingShine></h1><Link className="button" to="/explore-shops">Explore stores</Link></section>} /></Routes></main>{!authPage && <><Footer /><BookingModal /></>}</> }
+function SiteRoutes() { const { pathname } = useLocation(); const { state, city } = useShop(); const authPage = ['/login', '/register', '/account'].includes(pathname); return <>{state && city ? <WelcomeModal /> : <LocationGate />}<RouteEffects />{!authPage && <><Header /><CategoryNavigation /></>}<main className={authPage ? 'auth-main' : undefined}><Routes><Route path="/live" element={<LiveCatalogue />} /><Route path="/offers" element={<Offers />} /><Route path="/become-a-seller" element={<BecomeSeller />} /><Route path="/account" element={<Navigate to="/login" replace />} /><Route path="/login" element={<Login />} /><Route path="/register" element={<Register />} /><Route path="/cart" element={<Cart />} /><Route path="/" element={<><Hero /><Collections /><Journey /><FeaturedCarousel /><Jewellers /><DownloadApp /><Faq /></>} /><Route path="/jewellery" element={<ListingRoute />} /><Route path="/jewellery/:categorySlug" element={<ListingRoute />} /><Route path="/product/:productId" element={<ProductRoute />} /><Route path="/explore-shops" element={<ExploreShops />} /><Route path="/shop/:slug" element={<StoreRoute />} /><Route path="*" element={<section className="container section empty-state"><h1><HeadingShine>Page not found.</HeadingShine></h1><Link className="button" to="/explore-shops">Explore stores</Link></section>} /></Routes></main>{!authPage && <><Footer /><BookingModal /></>}</> }
 export default function App() { return <BrowserRouter><AppProvider><LocationProvider><SiteRoutes /></LocationProvider></AppProvider></BrowserRouter> }
 

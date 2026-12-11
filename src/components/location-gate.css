@@ -1,0 +1,17 @@
+@reference '../tailwind.css';
+
+body.location-gate-open { overflow: hidden; }
+.location-gate-backdrop { @apply fixed inset-0 z-[2000] grid place-items-center p-4; background: #102c27b8; }
+.location-gate { @apply w-full max-w-[430px] rounded-2xl p-7 sm:p-9 font-body; color: #174c43; background: #fffdf8; border: 1px solid #e8dcc7; box-shadow: 0 24px 80px #0d241f55; }
+.location-gate-icon { @apply grid place-items-center size-12 rounded-full mb-5; color: #174c43; background: #f2e9d8; }
+.location-gate-icon svg { @apply size-5; }
+.location-gate-eyebrow { @apply m-0 text-[10px] tracking-[2px] font-semibold; color: #967a4a; }
+.location-gate h1 { @apply mt-2 mb-2 font-display text-[30px] font-medium leading-tight tracking-[-.5px]; color: #174c43; }
+.location-gate-description { @apply mt-0 mb-6 font-body text-sm leading-6; color: #6a706b; }
+.location-gate-field { @apply block mb-4; }
+.location-gate-field > span { @apply block mb-2 text-xs font-semibold; color: #174c43; }
+.location-gate-field select { @apply w-full min-h-12 rounded-lg px-3 font-body text-sm outline-none; color: #174c43; background: #fff; border: 1px solid #d8cbb5; }
+.location-gate-field select:focus { border-color: #967a4a; box-shadow: 0 0 0 3px #d8c6a533; }
+.location-gate-field select:disabled { @apply opacity-50; }
+.location-gate-continue { @apply w-full justify-center mt-2 font-body; }
+.location-gate-continue:disabled { @apply opacity-45 cursor-not-allowed; }
