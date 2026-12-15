@@ -6,9 +6,12 @@ import './typography.css'
 import './tailwind.css'
 import './jewellery-theme.css'
 import './tablet.css'
+import { ClerkProvider } from '@clerk/react'
+import ClerkSessionBridge from './components/ClerkSessionBridge'
+import { clerkPublishableKey } from './lib/auth'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {clerkPublishableKey ? <ClerkProvider publishableKey={clerkPublishableKey} signInUrl="/login" signUpUrl="/register" signInFallbackRedirectUrl="/account" signUpFallbackRedirectUrl="/account"><ClerkSessionBridge><App /></ClerkSessionBridge></ClerkProvider> : <App />}
   </StrictMode>,
 )

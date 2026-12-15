@@ -1,0 +1,21 @@
+.catalogue-loading-bar { position: fixed; inset: 0 0 auto; height: 3px; overflow: hidden; background: #e9dfc8; z-index: 10000; }
+.catalogue-loading-bar > span { display: block; width: 40%; height: 100%; background: #b08b4e; animation: catalogue-progress 1.5s ease-in-out infinite; }
+.catalogue-skeleton-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; }
+.catalogue-skeleton-card { min-width: 0; overflow: hidden; border: 1px solid #e5d8bd; border-radius: 12px; background: #fffbf3; }
+.catalogue-skeleton-block { position: relative; overflow: hidden; background: #eae3d5; border-radius: 5px; }
+.catalogue-skeleton-block::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, #fffaf0a6 50%, transparent 80%); transform: translateX(-100%); animation: catalogue-shimmer 1.6s ease-in-out infinite; }
+.catalogue-skeleton-photo { aspect-ratio: 1; border-radius: 0; }
+.catalogue-skeleton-shop .catalogue-skeleton-photo { aspect-ratio: 1.5; }
+.catalogue-skeleton-copy { padding: 22px; display: grid; gap: 15px; }
+.catalogue-skeleton-line { width: 90%; height: 13px; }
+.catalogue-skeleton-line.short { width: 50%; }
+.catalogue-skeleton-line.title { width: 75%; height: 25px; }
+.catalogue-skeleton-button { width: 70%; height: 42px; margin-top: 10px; }
+.catalogue-skeleton-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.catalogue-skeleton-tabs > span { width: 100px; height: 38px; }
+.catalogue-skeleton-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@keyframes catalogue-shimmer { to { transform: translateX(100%); } }
+@keyframes catalogue-progress { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+@media (max-width: 900px) { .catalogue-skeleton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (max-width: 520px) { .catalogue-skeleton-grid { grid-template-columns: 1fr; } .catalogue-skeleton-tabs > span { width: 82px; } }
+@media (prefers-reduced-motion: reduce) { .catalogue-skeleton-block::after, .catalogue-loading-bar > span { animation: none; } .catalogue-skeleton-block::after { display: none; } .catalogue-loading-bar > span { width: 100%; opacity: .6; } }

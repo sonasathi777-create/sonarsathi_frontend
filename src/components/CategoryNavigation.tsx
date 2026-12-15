@@ -1,8 +1,8 @@
+import { jewelleryCategories } from '../data/categories'
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { FiChevronDown } from 'react-icons/fi'
 import { GiDropEarrings, GiLinkedRings, GiDiamondRing, GiRing, GiGemPendant, GiNecklace, GiGemChain, GiDoubleNecklace, GiTribalPendant, GiHeartNecklace, GiTiara, GiCoins } from 'react-icons/gi'
-import { jewelleryCategories } from '../data/categories'
 const icons = [GiDropEarrings, GiLinkedRings, GiDiamondRing, GiRing, GiGemPendant, GiNecklace, GiGemChain, GiDoubleNecklace, GiTribalPendant, GiHeartNecklace, GiTiara, GiRing, GiCoins]
 export default function CategoryNavigation() {
   const [open, setOpen] = useState(false)

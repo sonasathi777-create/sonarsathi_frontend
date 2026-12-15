@@ -1,3 +1,7 @@
+# Current implementation
+
+See [current setup and commands](../docs/OPERATIONS.md) and [verification / remaining work](../PROGRESS.md). The original pages use the shared API by default; provider sandbox smoke and production release remain pending. Older descriptions below are retained baseline documentation.
+
 ﻿# SonaSathi frontend
 
 React, TypeScript, Vite, React Router, Context API, and React Icons.

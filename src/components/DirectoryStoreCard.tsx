@@ -14,7 +14,7 @@ export default function DirectoryStoreCard({ store, distance, nearest = false }:
       <img src={storeBanners[store.slug] || store.image} alt={`Jewellery showroom inspiration for the ${store.name} demo profile`} loading="lazy" decoding="async" />
       <span className="directory-shop-image-shade" />
       <span className="directory-shop-demo">Demo jeweller</span>
-      <span className="directory-shop-design-count"><FiGrid aria-hidden="true" />{store.productIds.length} designs</span>
+      <span className="directory-shop-design-count"><FiGrid aria-hidden="true" />{store.designCount ?? store.productIds.length} designs</span>
       <span className="directory-shop-photo-caption">{store.specialty}<span>Showroom inspiration · sample photo</span></span>
       {nearest && <span className="directory-shop-nearest"><FiNavigation aria-hidden="true" />Nearest to you</span>}
     </Link>

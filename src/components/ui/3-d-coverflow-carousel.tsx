@@ -65,7 +65,7 @@ export function CoverFlowCarousel({ items, sectionLabel = 'THE SONASATHI EDIT', 
     onKeyDown={event => { if (event.key === 'ArrowLeft') { event.preventDefault(); previous() } else if (event.key === 'ArrowRight') { event.preventDefault(); next() } }}
     onTouchStart={event => { touchStart.current = event.touches[0]?.clientX ?? null }}
     onTouchEnd={event => { const end = event.changedTouches[0]?.clientX; if (touchStart.current !== null && end !== undefined && Math.abs(end - touchStart.current) > 45) { if (end < touchStart.current) next(); else previous() } touchStart.current = null }}>
-    <div className="coverflow-ambience" aria-hidden="true"><img src={items[index].img} alt="" loading="lazy" /></div>
+    <div className="coverflow-ambience" aria-hidden="true"><img src={items[index].img || undefined} alt="" loading="lazy" /></div>
     <div className="coverflow-inner">
       <div className="coverflow-heading"><div className="eyebrow">{sectionLabel}</div><h2><HeadingShine>A little gold. <em>A lot to love.</em></HeadingShine></h2><p>Beautiful details, meaningful moments. Find a piece that feels like you.</p></div>
       <div className="coverflow-stage">
@@ -83,7 +83,7 @@ export function CoverFlowCarousel({ items, sectionLabel = 'THE SONASATHI EDIT', 
             visibility: distance > 2 ? 'hidden' : 'visible',
           } as CSSProperties
           return <article key={`${item.ctaUrl}-${slideIndex}`} className={`coverflow-card${center ? ' is-active' : ''}`} style={style} role="group" aria-roledescription="slide" aria-label={`${slideIndex + 1} of ${total}: ${item.titleLine1}`} aria-hidden={!center}>
-            <img className="coverflow-photo" src={item.img} alt={item.titleLine1} loading="lazy" decoding="async" />
+            <img className="coverflow-photo" src={item.img || undefined} alt={item.titleLine1} loading="lazy" decoding="async" />
             {!center && <button className="coverflow-select" tabIndex={-1} aria-label={`Show ${item.titleLine1}`} onClick={() => setCurrentIndex(slideIndex)} />}
             <div className="coverflow-shade" />
             <div className="coverflow-content">

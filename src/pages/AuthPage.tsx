@@ -6,6 +6,8 @@ import { Brand } from '../components/Header'
 import { api, type ApiUser } from '../lib/api'
 import HeadingShine from '../components/ui/HeadingShine'
 import './auth.css'
+import { SignIn, SignUp } from '@clerk/react'
+import { clerkEnabled } from '../lib/auth'
 
 export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const register = mode === 'register'
@@ -48,14 +50,14 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         <div className="eyebrow">YOUR LITTLE CORNER</div>
         <h1 id="auth-title"><HeadingShine>{register ? 'Begin a beautiful connection.' : 'Welcome back.'}</HeadingShine></h1>
         <p className="auth-intro">{register ? 'Create your SonaSathi account and start your jewellery journey.' : 'A little closer to the designs you love. Enter your details to continue.'}</p>
-        <form className="auth-form" onSubmit={submit} onChange={event => { setMessage(''); const confirmation = event.currentTarget.elements.namedItem('confirmPassword') as HTMLInputElement | null; confirmation?.setCustomValidity('') }}>
+        {clerkEnabled ? (register ? <SignUp routing="hash" signInUrl="/login" fallbackRedirectUrl="/account" /> : <SignIn routing="hash" signUpUrl="/register" fallbackRedirectUrl="/account" />) : import.meta.env.PROD ? <p role="alert">Account access is not configured. Please contact SonaSathi support.</p> : <form className="auth-form" onSubmit={submit} onChange={event => { setMessage(''); const confirmation = event.currentTarget.elements.namedItem('confirmPassword') as HTMLInputElement | null; confirmation?.setCustomValidity('') }}>
           {register && <label htmlFor="auth-name">Full name<input id="auth-name" name="name" autoComplete="name" placeholder="Your full name" required maxLength={100} /></label>}
           <label htmlFor="auth-email">Email address<input id="auth-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} /></label>
           <label htmlFor="auth-password">Password<span className="auth-password"><input id="auth-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete={register ? 'new-password' : 'current-password'} placeholder={register ? 'At least 8 characters' : 'Enter your password'} minLength={register ? 8 : undefined} required /><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <FiEyeOff /> : <FiEye />}</button></span></label>
           {register && <label htmlFor="auth-confirm">Confirm password<input id="auth-confirm" name="confirmPassword" type={showPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="Re-enter your password" required /></label>}
           <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'Please wait…' : register ? 'Create account' : 'Login'}<FiArrowUpRight aria-hidden="true" /></button>
           <div className="auth-status" role="status">{message}</div>
-        </form>
+        </form>}
         <div className="auth-switch">{register ? 'Already have an account?' : 'New to SonaSathi?'} <Link to={register ? '/login' : '/register'}>{register ? 'Login' : 'Create an account'}</Link></div>
         <p className="auth-preview"><Link to="/live">Explore the live collection and manage your visits</Link></p>
       </div>

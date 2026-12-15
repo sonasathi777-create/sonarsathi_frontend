@@ -1,11 +1,13 @@
+import { useCatalogue } from '../context/catalogue-state'
 import { useEffect, useState } from 'react'
 import { FiMapPin } from 'react-icons/fi'
 import { useLocationState } from '../context/useLocation'
 import { useShop } from '../context/useShop'
-import { indianStates, nearestIndianCity } from '../data/india-locations'
 import './location-gate.css'
+import { distanceKm } from '../data/stores'
 
 export default function LocationGate() {
+  const { indianStates } = useCatalogue()
   const { coordinates, status, clear } = useLocationState()
   const { state: savedState, city: savedCity, setLocation } = useShop()
   const [selectedState, setSelectedState] = useState('')
@@ -14,9 +16,9 @@ export default function LocationGate() {
   useEffect(() => {
     if (savedState && savedCity) return
     if (status !== 'ready' || !coordinates) return
-    const nearest = nearestIndianCity(coordinates)
+    const nearest = indianStates.flatMap(state => state.cities.map(city => ({ state: state.name, city, distance: distanceKm(coordinates, city) }))).filter(item => item.distance <= 500).sort((a, b) => a.distance - b.distance)[0]
     if (nearest) setLocation(nearest.state, nearest.city.name)
-  }, [coordinates, status, setLocation, savedState, savedCity])
+  }, [coordinates, status, setLocation, savedState, savedCity, indianStates])
 
   useEffect(() => {
     if (savedState && savedCity) return
