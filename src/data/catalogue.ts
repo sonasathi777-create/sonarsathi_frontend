@@ -2,7 +2,7 @@ import { storeProfiles } from './store-profiles'
 import { jewelleryCategories } from './categories'
 import { productImages } from './product-images'
 export const categories = ['All jewellery', ...jewelleryCategories.map(category => category.name)]
-export type Product = { id: number; name: string; category: string; price: number; weight: string; purity: string; store: string; image: string; alternateImage?: string; state?: string; city?: string; tag: string; storeSlug?: string; metal?: string; stoneCharges?: number }
+export type Product = { id: number | string; mongoId?: string; isDemo?: boolean; description?: string; priceSnapshot?: { mode: string; actualPricePaise: number; sellingDiscountPaise: number; finalPricePaise: number; goldValuePaise?: number; makingChargePaise?: number; makingDiscountPaise?: number; stoneChargesPaise?: number; subtotalPaise?: number; taxPaise?: number; taxConfig?: { label?: string; estimated?: boolean; percentage?: number }; appliedRate?: { ratePaise: number; source: string; estimated: boolean; stale: boolean } }; name: string; category: string; price: number; weight: string; purity: string; store: string; image: string; alternateImage?: string; state?: string; city?: string; tag: string; storeSlug?: string; metal?: string; stoneCharges?: number }
 const originalProducts: Product[] = [
   { id: 1, name: 'The Everyday Gold Necklace', category: 'Necklaces', price: 42850, weight: '5.24', purity: '22K', store: 'Mehta & Sons Jewellers', image: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=800&q=85', tag: 'Bestseller' },
   { id: 2, name: 'Petal Diamond Studs', category: 'Earrings', price: 28600, stoneCharges: 4800, weight: '2.86', purity: '18K', store: 'Kalyan Jewellers', image: '/earrings.jpg', tag: 'New arrival' },
@@ -28,5 +28,5 @@ const regionalProducts: Product[] = demoStores.flatMap((store, storeIndex) =>
     return { id: 10000 + storeIndex * 100 + categoryIndex, name: `${storeIndex % 2 ? 'Heritage' : 'Classic'} Gold ${category.name}`, category: category.name, price: category.basePrice + storeIndex * 350, weight: (category.basePrice / 8500 + .25).toFixed(2), purity: category.slug === 'coins' ? '24K' : '22K', metal: 'Gold', store: store.name, storeSlug: store.slug, image: category.image, tag: 'Local collection' }
   })
 )
-export const products: Product[] = [...originals, ...generated, ...regionalProducts].map(product => ({ ...product, ...productImages[product.id], state: storeProfiles.find(store => store.slug === product.storeSlug)?.state, city: storeProfiles.find(store => store.slug === product.storeSlug)?.city ?? 'Kolkata' }))
+export const products: Product[] = [...originals, ...generated, ...regionalProducts].map(product => ({ ...product, ...productImages[Number(product.id)], state: storeProfiles.find(store => store.slug === product.storeSlug)?.state, city: storeProfiles.find(store => store.slug === product.storeSlug)?.city ?? 'Kolkata' }))
 export const money = (value: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(value)

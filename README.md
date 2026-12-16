@@ -1,10 +1,14 @@
+# Current implementation
+
+See [current setup and commands](../docs/OPERATIONS.md) and [verification / remaining work](../PROGRESS.md). The original pages use the shared API by default; provider sandbox smoke and production release remain pending. Older descriptions below are retained baseline documentation.
+
 ﻿# SonaSathi frontend
 
 React, TypeScript, Vite, React Router, Context API, and React Icons.
 
 ## Express/MongoDB connection
 
-Login and registration call the Express API. `/live` displays MongoDB products and lets signed-in customers request visits and see their status. Run the API on port 4000; Vite forwards `/api/v1` there. See [backend setup](../backend/README.md). Production hosting must also proxy `/api/v1` to Express; Vite's development proxy is not included in the build.
+The storefront calls `/api/v1` on its own origin. Vite development and preview default to `https://sonasathi-backend.vercel.app`. Set `BACKEND_URL` to override all API routes for local testing. The separate `LOCATIONS_BACKEND_URL` override is ignored. Vercel uses the API rewrite in `vercel.json` before the React Router fallback. The hosted API requires Clerk for account access.
 
 The original `/jewellery`, store pages, product details, wishlist/cart and booking modal remain sample browser flows. Use `/live` for database-backed products and visits. Live products use MongoDB string IDs, separate from the numeric sample catalogue.
 

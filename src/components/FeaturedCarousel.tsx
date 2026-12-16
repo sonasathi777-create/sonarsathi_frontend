@@ -1,12 +1,14 @@
+import CatalogueSkeleton from './CatalogueSkeleton'
+import { useCatalogue } from '../context/catalogue-state'
 import { matchesLocation } from '../data/store-profiles'
 import { CoverFlowCarousel } from './ui/3-d-coverflow-carousel'
 import { useShop } from '../context/useShop'
-import { products } from '../data/catalogue'
 
-const featuredIds = [1, 2, 3, 4, 6]
+
 export default function FeaturedCarousel() {
+  const { products, loading } = useCatalogue()
   const { state, city } = useShop()
-  const localProducts = state === 'all' && city === 'all' ? featuredIds.map(id => products.find(product => product.id === id)!) : products.filter(product => matchesLocation(product, state, city)).slice(0, 5)
+  const localProducts = state === 'all' && city === 'all' ? products.slice(0, 5) : products.filter(product => matchesLocation(product, state, city)).slice(0, 5)
   const items = localProducts.map(product => {
   return {
     tag: product.tag,
@@ -19,5 +21,6 @@ export default function FeaturedCarousel() {
   }
 })
 
-  return <CoverFlowCarousel items={items} />
+  if (loading) return <section className="container section"><CatalogueSkeleton count={3} label="Loading featured jewellery" /></section>
+  return items.length ? <CoverFlowCarousel items={items} /> : null
 }

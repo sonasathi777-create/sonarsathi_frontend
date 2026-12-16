@@ -13,4 +13,4 @@ export const jewelleryCategories = [
   { slug: 'nath', name: 'Nath', title: 'A beautiful nod to tradition.', description: 'Explore classic nose-ring silhouettes with delicate details and celebration-ready charm.', image: '/categories/nath.svg', basePrice: 12500 },
   { slug: 'coins', name: 'Coins', title: 'Little beginnings. Lasting value.', description: 'Discover sample gold and silver coins for gifting, milestones, and new beginnings.', image: '/categories/coins.svg', basePrice: 8500 },
 ]
-export const categoryPath = (name: string) => `/jewellery/${jewelleryCategories.find(category => category.name === name)?.slug ?? ''}`
+export const categoryPath = (name: string) => `/jewellery/${name === 'Nose' ? 'nath' : name.toLowerCase().replace(/\s+/g, '-')}`
