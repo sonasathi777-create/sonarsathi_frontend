@@ -1,5 +1,5 @@
-.catalogue-loading-bar { position: fixed; inset: 0 0 auto; height: 5px; overflow: hidden; background: #dbeafe; z-index: 10000; }
-.catalogue-loading-bar > span { display: block; width: 40%; height: 100%; background: #1546d5; animation: catalogue-progress 1.25s ease-in-out infinite alternate; }
+.catalogue-loading-bar { position: fixed; inset: 0 0 auto; height: 5px; overflow: hidden; background: #493315; z-index: 10000; }
+.catalogue-loading-bar > span { display: block; width: 40%; height: 100%; background: #ffc52f; animation: catalogue-progress 1.25s ease-in-out infinite alternate; }
 .catalogue-skeleton-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; }
 .catalogue-skeleton-card { min-width: 0; overflow: hidden; border: 1px solid #e5d8bd; border-radius: 12px; background: #fffbf3; }
 .catalogue-skeleton-block { position: relative; overflow: hidden; background: #eae3d5; border-radius: 5px; }
