@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { fetchCatalogue } from '../lib/catalogue'
 
 type Page = Awaited<ReturnType<typeof fetchCatalogue>>
-export const empty: Page = { areas: [], cityCounts: {}, products: [], stores: [], total: 0, storeCount: 0, options: [], categories: [], limit: 24 }
+export const empty: Page = { featuredShops: [], areas: [], cityCounts: {}, products: [], stores: [], total: 0, storeCount: 0, options: [], categories: [], limit: 24 }
 
 // Public pages only. Keep recent navigation in memory, never in browser storage.
 const recent = new Map<string, { data: Page; expires: number }>()

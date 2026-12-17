@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, loadEnv, type ProxyOptions } from 'vite'
@@ -19,5 +20,5 @@ export default defineConfig(({ mode }) => {
     },
   }
   proxy['/api/v1'] = { target, changeOrigin: true }
-  return { plugins: [react(), tailwindcss()], server: { proxy } }
+  return { resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } }, plugins: [react(), tailwindcss()], server: { proxy } }
 })
